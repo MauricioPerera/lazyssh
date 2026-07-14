@@ -1,0 +1,21 @@
+# Local SSH credentials and generated keys
+*.pem
+*.key
+*.ppk
+id_*
+keys/
+
+# Local lazyssh state and operator configuration
+.config/
+.lazyssh/
+config.yaml
+!examples/config.yaml
+config.local.yaml
+audit.jsonl
+audit.jsonl.lock
+approvals/
+*.jsonl
+
+# Local build outputs
+/lazyssh.exe
+/lazyssh

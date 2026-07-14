@@ -1,0 +1,22 @@
+approval_key_ref: "env:LAZYSSH_APPROVAL_KEY"
+
+hosts:
+  staging-web:
+    address: 203.0.113.10
+    user: deploy
+    port: 22
+    environment: staging
+    host_key_sha256: "SHA256:replace-with-the-verified-server-fingerprint"
+    private_key: "C:/Users/you/.ssh/id_ed25519"
+    # Alternative credential sources (use exactly one):
+    # private_key_ref: "env:LAZYSSH_STAGING_KEY"
+    # ssh_agent: true
+    # Optional OpenSSH user certificate paired with a private key:
+    # certificate: "C:/Users/you/.ssh/id_ed25519-cert.pub"
+    # Optional: on sensitive hosts, agents and humans can run only exact reviewed reads.
+    allowed_read_commands:
+      - "df -h"
+      - "systemctl status nginx"
+    # Writes must be exact reviewed commands and need a single-use human approval.
+    allowed_write_commands:
+      - "systemctl reload nginx"

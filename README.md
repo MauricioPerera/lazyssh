@@ -2,6 +2,8 @@
 
 `lazyssh` is the first safe, machine-readable increment of a dual-interface SSH tool: a future TUI for people, and JSON/MCP surfaces for agents. This version implements only non-interactive **read-risk** SSH commands.
 
+Visit the multilingual overview for operators and technical users: [MauricioPerera.github.io/lazyssh](https://mauricioperera.github.io/lazyssh/).
+
 ## Status and safety boundary
 
 - Hosts must be registered in YAML and pin an SSH SHA256 host-key fingerprint.

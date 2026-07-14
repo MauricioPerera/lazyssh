@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="lazyssh: SSH seguro para personas y agentes de IA." />
+    <title>lazyssh — SSH seguro para humanos y agentes</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+    <header class="site-header shell">
+      <a class="brand" href="#top" aria-label="lazyssh home"><span>&gt;_</span> lazyssh</a>
+      <nav aria-label="Primary navigation">
+        <a href="#why" data-i18n="navWhy">Por qué</a>
+        <a href="#how" data-i18n="navHow">Cómo funciona</a>
+        <a href="#start" data-i18n="navStart">Empezar</a>
+      </nav>
+      <div class="language-switcher" aria-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">OPERACIÓN SSH CON LÍMITES CLAROS</p>
+          <h1 data-i18n="heroTitle">Tu servidor, sin entregar una terminal sin límites.</h1>
+          <p class="lead" data-i18n="heroLead">lazyssh combina una TUI cómoda para personas con una CLI y MCP seguros para agentes de IA. Ambos usan la misma política, auditoría y verificación SSH.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#start" data-i18n="startButton">Ver el primer paso</a>
+            <a class="button ghost" href="https://github.com/MauricioPerera/lazyssh" data-i18n="githubButton">Ver en GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="trust-list" aria-label="Security highlights">
+            <li data-i18n="trustOne">Clave de host SSH fijada</li>
+            <li data-i18n="trustTwo">Sin shell persistente ni PTY</li>
+            <li data-i18n="trustThree">Auditoría con cadena hash</li>
+          </ul>
+        </div>
+        <div class="terminal-card" aria-label="Illustration of lazyssh terminal">
+          <div class="terminal-top"><span></span><span></span><span></span><code>lazyssh tui</code></div>
+          <div class="terminal-body">
+            <p class="terminal-dim">SERVER INVENTORY</p>
+            <p><span class="green">›</span> production <span class="badge">agent-ready</span></p>
+            <p class="terminal-dim">SELECTED SERVER</p>
+            <p>operator@web-01:22</p>
+            <p class="terminal-dim">COMMAND</p>
+            <p><span class="prompt">›</span> <span class="typing">df -h</span><span class="cursor">▋</span></p>
+            <p class="terminal-success" data-i18n="terminalResult">✓ Política validada · salida auditada</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="section shell">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="whyEyebrow">PARA PERSONAS Y AGENTES</p>
+          <h2 data-i18n="whyTitle">Una interfaz adecuada para cada operador.</h2>
+          <p data-i18n="whyLead">No se trata de dar más poder a un agente. Se trata de darle una superficie pequeña, comprobable y útil.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card human">
+            <div class="card-icon" aria-hidden="true">⌘</div>
+            <p class="card-label" data-i18n="humanLabel">SEMÍTÉCNICO</p>
+            <h3 data-i18n="humanTitle">Una consola que guía.</h3>
+            <p data-i18n="humanText">Elige un servidor, ejecuta lecturas seguras, revisa actividad y gestiona accesos sin recordar comandos SSH complejos.</p>
+            <ul>
+              <li data-i18n="humanOne">Inventario visual de servidores</li>
+              <li data-i18n="humanTwo">Bootstrap desde IP, usuario y contraseña</li>
+              <li data-i18n="humanThree">Confirmaciones explícitas para cambios</li>
+            </ul>
+          </article>
+          <article class="audience-card agent">
+            <div class="card-icon" aria-hidden="true">◈</div>
+            <p class="card-label" data-i18n="agentLabel">TÉCNICO Y AGENTES</p>
+            <h3 data-i18n="agentTitle">Automatización con límites.</h3>
+            <p data-i18n="agentText">Un agente usa JSON por CLI o MCP: descubre hosts seguros, comprueba su pin SSH y ejecuta solo comandos de lectura permitidos.</p>
+            <ul>
+              <li data-i18n="agentOne">Respuestas JSON legibles por máquina</li>
+              <li data-i18n="agentTwo">Allowlist exacta por host</li>
+              <li data-i18n="agentThree">Sin contraseñas para MCP ni agentes</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="how" class="section dark-section">
+        <div class="shell">
+          <div class="section-heading compact">
+            <p class="eyebrow" data-i18n="flowEyebrow">EL RECORRIDO DE UN COMANDO</p>
+            <h2 data-i18n="flowTitle">Una sola ruta de seguridad, tres formas de entrar.</h2>
+          </div>
+          <div class="flow-diagram" role="img" aria-label="Human TUI, CLI, and MCP pass through shared policy, SSH verification, remote host, and audit chain.">
+            <div class="flow-source source-human"><span>⌘</span><strong data-i18n="flowHuman">Persona<br />TUI</strong></div>
+            <div class="flow-source source-cli"><span>&gt;_</span><strong data-i18n="flowCli">CLI<br />script</strong></div>
+            <div class="flow-source source-agent"><span>◈</span><strong data-i18n="flowAgent">Agente<br />MCP</strong></div>
+            <div class="flow-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="flow-gate"><span class="gate-icon">✓</span><strong data-i18n="flowGate">Política compartida</strong><small data-i18n="flowGateSmall">riesgo · allowlist · aprobación</small></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-ssh"><span>⌁</span><strong data-i18n="flowSsh">SSH fijado</strong><small data-i18n="flowSshSmall">huella SHA256 · timeout</small></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-server"><span>▣</span><strong data-i18n="flowServer">Servidor</strong><small data-i18n="flowServerSmall">un comando, sin shell</small></div>
+            <div class="audit-orbit"><span>⟲</span><small data-i18n="flowAudit">cadena de auditoría</small></div>
+          </div>
+          <div class="principles">
+            <div><span>01</span><p data-i18n="principleOne"><strong>Verifica antes de conectar.</strong> Cada host registra una huella SSH, no una aceptación silenciosa.</p></div>
+            <div><span>02</span><p data-i18n="principleTwo"><strong>Clasifica antes de ejecutar.</strong> Lecturas seguras siguen; escrituras revisadas requieren una aprobación humana de un solo uso.</p></div>
+            <div><span>03</span><p data-i18n="principleThree"><strong>Registra antes de confiar.</strong> La auditoría local encadenada hace detectables las alteraciones.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell technical">
+        <div class="technical-copy">
+          <p class="eyebrow" data-i18n="techEyebrow">DETALLES QUE IMPORTAN</p>
+          <h2 data-i18n="techTitle">Diseñado para que una automatización no se convierta en acceso total.</h2>
+          <p data-i18n="techLead">La interfaz no es el límite de seguridad; el núcleo compartido lo es. La TUI, CLI y MCP pasan por las mismas comprobaciones.</p>
+        </div>
+        <div class="security-stack">
+          <div class="stack-row"><span class="stack-number">1</span><div><strong data-i18n="stackOneTitle">Autenticación separada</strong><p data-i18n="stackOneText">La contraseña solo ayuda a una persona a crear una clave dedicada. Los agentes usan clave, certificado o ssh-agent.</p></div></div>
+          <div class="stack-row"><span class="stack-number">2</span><div><strong data-i18n="stackTwoTitle">Ejecución no interactiva</strong><p data-i18n="stackTwoText">Sin PTY, sin shell persistente, sin sudo. Cada llamada equivale a un comando con límites de tiempo y salida.</p></div></div>
+          <div class="stack-row"><span class="stack-number">3</span><div><strong data-i18n="stackThreeTitle">Estado comprobable</strong><p data-i18n="stackThreeText">Doctor, comprobación de host y auditoría permiten verificar preparación y trazabilidad sin revelar secretos.</p></div></div>
+        </div>
+      </section>
+
+      <section id="start" class="section start-section">
+        <div class="shell start-layout">
+          <div>
+            <p class="eyebrow" data-i18n="startEyebrow">PRIMERA CONEXIÓN</p>
+            <h2 data-i18n="startTitle">Empieza con lo que ya tienes.</h2>
+            <p data-i18n="startLead">Si solo tienes dirección, usuario y contraseña, abre la TUI. lazyssh muestra la huella del host, pide una confirmación consciente y crea una clave dedicada para el uso posterior.</p>
+          </div>
+          <ol class="steps">
+            <li><span>1</span><p data-i18n="stepOne"><strong>Compila y abre la TUI.</strong><code>go run ./cmd/lazyssh tui</code></p></li>
+            <li><span>2</span><p data-i18n="stepTwo"><strong>Pulsa <code>b</code>.</strong> Introduce alias, dirección, usuario y contraseña.</p></li>
+            <li><span>3</span><p data-i18n="stepThree"><strong>Verifica la huella y escribe TRUST.</strong> La clave queda fijada para conexiones futuras.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="cta shell">
+        <div><p class="eyebrow" data-i18n="ctaEyebrow">OPEN SOURCE</p><h2 data-i18n="ctaTitle">Opera con comodidad. Automatiza con evidencia.</h2></div>
+        <a class="button primary" href="https://github.com/MauricioPerera/lazyssh" data-i18n="ctaButton">Abrir repositorio <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer class="shell footer"><span>lazyssh</span><a href="https://github.com/MauricioPerera/lazyssh">GitHub</a><span data-i18n="footer">Construido para operaciones SSH con límites explícitos.</span></footer>
+  </body>
+</html>
